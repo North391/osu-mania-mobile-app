@@ -1,0 +1,1381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/optionsDrawerContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:background="#F20D1322"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="14dp">
+
+    <!-- Header & Tab Switcher -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OPTIONS"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/tabAudioBtn"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvTabAudio"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="AUDIO"
+                android:textColor="#2CE6FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/tabGameplayBtn"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvTabGameplay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="GAMEPLAY"
+                android:textColor="#9AA5C4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/tabCustomSkinBtn"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvTabCustomSkin"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="CUSTOM SKIN"
+                android:textColor="#9AA5C4"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+    </LinearLayout>
+
+    <!-- TAB 1: AUDIO SETTINGS -->
+    <ScrollView
+        android:id="@+id/panelAudioTab"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. Music / Preview Volume (0 - 100%) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Music Volume"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvMusicVolumeValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="100%"
+                            android:textColor="#2CE6FF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekMusicVolume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="100"
+                        android:progress="100" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 2. Hitsound / FX Volume (0 - 100%) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Hitsound Volume"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvHitsoundVolumeValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="100%"
+                            android:textColor="#2CE6FF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekHitsoundVolume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="100"
+                        android:progress="100" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 3. Beatmap Hitsounds Info Card -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="12dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Beatmap Hitsounds"
+                        android:textColor="#E2E8F0"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Automatically detects and plays custom beatmap samples or skin hitsounds when available."
+                        android:textColor="#9AA5C4"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- TAB 2: GAMEPLAY SETTINGS -->
+    <ScrollView
+        android:id="@+id/panelGameplayTab"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 1. Background Dim (0 - 100%) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Background Dim"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvBgDimValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="70%"
+                            android:textColor="#2CE6FF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekBgDim"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="100"
+                        android:progress="70" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 2. Scroll Speed -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Scroll Speed"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvScrollSpeedValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="24"
+                            android:textColor="#2CE6FF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- SeekBar 0..90 maps to Scroll Speed 10..100 -->
+                    <SeekBar
+                        android:id="@+id/seekScrollSpeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="90"
+                        android:progress="14" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 3. Audio Offset (-200ms to +200ms) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Offset"
+                            android:textColor="#E2E8F0"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvOffsetValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 ms"
+                            android:textColor="#2CE6FF"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- SeekBar 0..400 maps to -200..+200 ms -->
+                    <SeekBar
+                        android:id="@+id/seekOffset"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:max="400"
+                        android:progress="200" />
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 4. Game Mode (Landscape / Portrait) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Game Mode"
+                        android:textColor="#E2E8F0"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnModeLandscape"
+                        android:layout_width="116dp"
+                        android:layout_height="32dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvModeLandscape"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="LANDSCAPE"
+                            android:textColor="#2CE6FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnModePortrait"
+                        android:layout_width="110dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvModePortrait"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="PORTRAIT"
+                            android:textColor="#9AA5C4"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 5. Display Refresh Rate (60Hz / 120Hz) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Refresh Rate"
+                        android:textColor="#E2E8F0"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnHz60"
+                        android:layout_width="90dp"
+                        android:layout_height="32dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvHz60"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="60 Hz"
+                            android:textColor="#9AA5C4"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnHz120"
+                        android:layout_width="90dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvHz120"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="120 Hz"
+                            android:textColor="#2CE6FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- 6. Judgment Window Difficulty (EASY / NORMAL / STRICT) -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Judgment Window"
+                        android:textColor="#E2E8F0"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnJudgEasy"
+                        android:layout_width="72dp"
+                        android:layout_height="32dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvJudgEasy"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="EASY"
+                            android:textColor="#2CE6FF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnJudgNormal"
+                        android:layout_width="78dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvJudgNormal"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="NORMAL"
+                            android:textColor="#9AA5C4"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnJudgStrict"
+                        android:layout_width="76dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvJudgStrict"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="STRICT"
+                            android:textColor="#9AA5C4"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+                </LinearLayout>
+            </com.example.mania4k.ui.widget.ShearedPillView>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- TAB 2: CUSTOM SKIN SETTINGS + LIVE TAP & LONG NOTE PREVIEW -->
+    <LinearLayout
+        android:id="@+id/panelCustomSkinTab"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <!-- Left Side: Scrollable Skin Controls -->
+        <ScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="0.55"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="8dp">
+
+                <!-- Dedicated Button to Open Skin Library (.osk Management) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/btnOpenSkinLibrary"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
+
+                        <ImageView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginEnd="8dp"
+                            android:contentDescription="Skin library"
+                            android:src="@drawable/ic_direct_download" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="SKIN LIBRARY (.osk)"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="MANAGE →"
+                            android:textColor="#2CE6FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Non-blocking Active OSK Skin Banner -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/bannerActiveOsk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="8dp">
+
+                        <TextView
+                            android:id="@+id/tvBannerActiveOskText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Using .osk: Skin Name • Switch to Default to use custom colors"
+                            android:textColor="#FF4D94"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- 1. Note Skin Selector (Bar / Circle / Arrow) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Note Skin"
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnSkinBar"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvSkinBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Bar Skin"
+                            android:textColor="#2CE6FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnSkinCircle"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvSkinCircle"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Circle Skin"
+                            android:textColor="#9AA5C4"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnSkinArrow"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvSkinArrow"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Arrow Skin"
+                            android:textColor="#9AA5C4"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+                </LinearLayout>
+
+                <!-- 1b. Receptor Style Override Selector (Skin Default / Circle / Bar / Arrow) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Receptor Style"
+                    android:textColor="#CBD5E1"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnReceptorAuto"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.2"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvReceptorAuto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Skin Default"
+                            android:textColor="#2CE6FF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnReceptorCircle"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvReceptorCircle"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Circle"
+                            android:textColor="#9AA5C4"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnReceptorBar"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvReceptorBar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Bar"
+                            android:textColor="#9AA5C4"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnReceptorArrow"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:id="@+id/tvReceptorArrow"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="Arrow"
+                            android:textColor="#9AA5C4"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+                </LinearLayout>
+
+                <!-- 2. Per-Key Color Picker (K1, K2, K3, K4) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_color_picker_card"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp">
+
+                    <!-- K1 - K4 Tabs + Active Color Swatch -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.example.mania4k.ui.widget.ShearedPillView
+                            android:id="@+id/btnKey1Color"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/tvKey1Color"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="K1"
+                                android:textColor="#2CE6FF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </com.example.mania4k.ui.widget.ShearedPillView>
+
+                        <com.example.mania4k.ui.widget.ShearedPillView
+                            android:id="@+id/btnKey2Color"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/tvKey2Color"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="K2"
+                                android:textColor="#9AA5C4"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </com.example.mania4k.ui.widget.ShearedPillView>
+
+                        <com.example.mania4k.ui.widget.ShearedPillView
+                            android:id="@+id/btnKey3Color"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/tvKey3Color"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="K3"
+                                android:textColor="#9AA5C4"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </com.example.mania4k.ui.widget.ShearedPillView>
+
+                        <com.example.mania4k.ui.widget.ShearedPillView
+                            android:id="@+id/btnKey4Color"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <TextView
+                                android:id="@+id/tvKey4Color"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="K4"
+                                android:textColor="#9AA5C4"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </com.example.mania4k.ui.widget.ShearedPillView>
+
+                        <View
+                            android:id="@+id/viewColorSwatch"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_marginStart="8dp"
+                            android:background="#F8FAFC" />
+
+                        <TextView
+                            android:id="@+id/tvKeyHexValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="#F8FAFC"
+                            android:textColor="#E2E8F0"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Modern Touch Color Picker (2D SV Pad + Hue Bar) -->
+                    <com.example.mania4k.ui.widget.HsvColorPickerView
+                        android:id="@+id/hsvColorPicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="128dp"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+
+                <!-- 3. Note Size Slider (50% - 150%) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Note Size"
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvNoteSizeValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="100%"
+                                android:textColor="#2CE6FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekNoteSize"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:max="100"
+                            android:progress="50" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- 3b. Hit Position Slider (240 - 480) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Hit Position"
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvHitPositionValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="402"
+                                android:textColor="#2CE6FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekHitPosition"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:max="240"
+                            android:progress="162" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- 3c. Playfield FOV Zoom Slider (50% to 100%) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Playfield FOV Zoom"
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvPlayfieldZoomValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="100%"
+                                android:textColor="#2CE6FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekPlayfieldZoom"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:max="50"
+                            android:progress="50" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- 5. Lane Width Offset Slider (0px to +40px) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Lane Width Offset"
+                                android:textColor="#E2E8F0"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvLaneWidthOffsetValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="+0 px"
+                                android:textColor="#2CE6FF"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekLaneWidthOffset"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:max="40"
+                            android:progress="0" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- 6. Stage Side-Graphics Manual Asset Selectors (Stage Left & Stage Right) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="10dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Stage Side-Graphics"
+                            android:textColor="#E2E8F0"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <!-- Stage Left Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="32dp"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.example.mania4k.ui.widget.ShearedPillView
+                                android:id="@+id/btnSelectStageLeft"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvStageLeftName"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:paddingHorizontal="6dp"
+                                    android:text="Stage Left: Default / Skin"
+                                    android:textColor="#2CE6FF"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </com.example.mania4k.ui.widget.ShearedPillView>
+
+                            <com.example.mania4k.ui.widget.ShearedPillView
+                                android:id="@+id/btnResetStageLeft"
+                                android:layout_width="60dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="6dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
+                                    android:text="RESET"
+                                    android:textColor="#9AA5C4"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </com.example.mania4k.ui.widget.ShearedPillView>
+                        </LinearLayout>
+
+                        <!-- Stage Right Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="32dp"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.example.mania4k.ui.widget.ShearedPillView
+                                android:id="@+id/btnSelectStageRight"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:id="@+id/tvStageRightName"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:ellipsize="end"
+                                    android:gravity="center"
+                                    android:maxLines="1"
+                                    android:paddingHorizontal="6dp"
+                                    android:text="Stage Right: Default / Skin"
+                                    android:textColor="#2CE6FF"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </com.example.mania4k.ui.widget.ShearedPillView>
+
+                            <com.example.mania4k.ui.widget.ShearedPillView
+                                android:id="@+id/btnResetStageRight"
+                                android:layout_width="60dp"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="6dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:gravity="center"
+                                    android:text="RESET"
+                                    android:textColor="#9AA5C4"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </com.example.mania4k.ui.widget.ShearedPillView>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Right Side: Live Gameplay Preview -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.45">
+
+            <com.example.mania4k.ui.widget.SkinGameplayPreviewView
+                android:id="@+id/skinGameplayPreviewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+    </LinearLayout>
+
+    <!-- TAB 4: SKIN LIBRARY PANEL (.osk Management + Live Preview) -->
+    <LinearLayout
+        android:id="@+id/panelSkinLibraryTab"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <!-- Left Side: Skin List & Import Button -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="0.55"
+            android:orientation="vertical">
+
+            <!-- Top Row: Section Title + "+ IMPORT .OSK" Button -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="INSTALLED SKINS"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/btnImportOsk"
+                    android:layout_width="128dp"
+                    android:layout_height="34dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="+ IMPORT .OSK"
+                        android:textColor="#2CE6FF"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+            </LinearLayout>
+
+            <!-- Scrollable RecyclerView of Skins -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSkinLibrary"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingBottom="8dp" />
+        </LinearLayout>
+
+        <!-- Right Side: Slanted 4K Live Preview Surface -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.45">
+
+            <com.example.mania4k.ui.widget.SkinGameplayPreviewView
+                android:id="@+id/skinGameplayPreviewViewLibrary"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+    </LinearLayout>
+</LinearLayout>

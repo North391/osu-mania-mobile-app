@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/menuRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#070A12">
+
+    <!-- Content Reveal Container (Wallpaper, Scrim, Backdrop, Flash & Corner HUDs) -->
+    <FrameLayout
+        android:id="@+id/contentRevealContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Full-Screen Beatmap Background Image -->
+        <ImageView
+            android:id="@+id/ivMenuBeatmapBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="1.0"
+            android:scaleType="centerCrop" />
+
+        <!-- Dark Navy Scrim Overlay -->
+        <View
+            android:id="@+id/vMenuBgScrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#66070A12" />
+
+        <!-- Full-Screen Dynamic Backdrop with Audio Waveform & Particles -->
+        <com.example.mania4k.ui.widget.SplashBackdropView
+            android:id="@+id/menuBackdrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Song Change Luminous Light Flash View -->
+        <com.example.mania4k.ui.widget.SongChangeFlashView
+            android:id="@+id/songChangeFlash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Top-Left Player Profile Info Card -->
+        <LinearLayout
+            android:id="@+id/btnMenuProfile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:elevation="10dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="7dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivMenuAvatar"
+                android:layout_width="55dp"
+                android:layout_height="55dp"
+                android:scaleType="centerCrop"
+                android:src="@mipmap/ic_launcher"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner8dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvMenuUsername"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Player1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:background="@drawable/bg_song_select_card"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="2dp">
+
+                    <TextView
+                        android:id="@+id/tvMenuLevel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LV. 1"
+                        android:textColor="#2CE6FF"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Borderless Top-Right Floating Music Controller -->
+        <LinearLayout
+            android:id="@+id/cardMenuMusicController"
+            android:layout_width="270dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:elevation="10dp"
+            android:focusable="true"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <!-- Row 1: Track Title -->
+            <TextView
+                android:id="@+id/tvMenuSongTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="240dp"
+                android:ellipsize="marquee"
+                android:gravity="end"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:singleLine="true"
+                android:text="Nekodex - Cicles!"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- 5 Flat White Control Icons (<<, ▶, ||, ■, >>) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Previous / Random -->
+                <ImageView
+                    android:id="@+id/btnMenuPrev"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Previous song"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_skip_previous" />
+
+                <!-- Play -->
+                <ImageView
+                    android:id="@+id/btnMenuPlayTrack"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Play track"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_play_arrow" />
+
+                <!-- Pause -->
+                <ImageView
+                    android:id="@+id/btnMenuPauseTrack"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Pause track"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_pause" />
+
+                <!-- Stop -->
+                <ImageView
+                    android:id="@+id/btnMenuStopTrack"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Stop track"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_stop" />
+
+                <!-- Next / Random -->
+                <ImageView
+                    android:id="@+id/btnMenuNext"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Next song"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:src="@drawable/ic_skip_next" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bottom-Left App Version Readout (No Background) -->
+        <TextView
+            android:id="@+id/tvMenuVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="20dp"
+            android:layout_marginBottom="16dp"
+            android:elevation="10dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.06"
+            android:text="osu!mania v0.1.0-alpha"
+            android:textColor="#94A3B8"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <!-- Borderless Bottom-Right Trigger Button: Download Beatmaps -->
+        <LinearLayout
+            android:id="@+id/btnDirectDownloader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:elevation="10dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="Download beatmaps"
+                android:src="@drawable/ic_direct_download" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Download Beatmaps"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="osu!direct"
+                    android:textColor="#2CE6FF"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Full-Screen Solid #070A12 Splash Handoff Reveal Overlay (elevation=20dp) -->
+    <View
+        android:id="@+id/splashRevealOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#070A12"
+        android:clickable="true"
+        android:elevation="20dp"
+        android:focusable="true"
+        android:translationZ="20dp"
+        android:visibility="gone" />
+
+    <!-- Expanding Shockwave Ring View (elevation=25dp) -->
+    <com.example.mania4k.ui.widget.ShockwaveRingView
+        android:id="@+id/shockwaveRingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="25dp"
+        android:translationZ="25dp"
+        android:visibility="gone" />
+
+    <!-- Center Layout Wrapper for osu! Circle & Sliding Menu Drawer -->
+    <RelativeLayout
+        android:id="@+id/menuCenterWrapper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Stacked 3-Row Slanted Parallelogram Ribbon Drawer Container (Elevation=8dp behind circle 32dp) -->
+        <LinearLayout
+            android:id="@+id/menuDrawerContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:alpha="0"
+            android:elevation="8dp"
+            android:translationZ="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- ROW 1: PLAY -->
+            <com.example.mania4k.ui.widget.OsuDroidRibbonView
+                android:id="@+id/btnMenuPlay"
+                android:layout_width="460dp"
+                android:layout_height="64dp"
+                android:layout_marginBottom="8dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="206dp"
+                    android:paddingEnd="28dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Play"
+                            android:textColor="#FFFFFF"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="Enjoy some beat-tapping action!"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="Play mode"
+                        android:src="@drawable/ic_menu_mania_keys" />
+                </RelativeLayout>
+            </com.example.mania4k.ui.widget.OsuDroidRibbonView>
+
+            <!-- ROW 2: EDIT -->
+            <com.example.mania4k.ui.widget.OsuDroidRibbonView
+                android:id="@+id/btnMenuEdit"
+                android:layout_width="430dp"
+                android:layout_height="64dp"
+                android:layout_marginBottom="8dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="206dp"
+                    android:paddingEnd="28dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Edit"
+                            android:textColor="#FFFFFF"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="Create and edit 4K beatmaps"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="Edit mode"
+                        android:src="@drawable/ic_menu_edit" />
+                </RelativeLayout>
+            </com.example.mania4k.ui.widget.OsuDroidRibbonView>
+
+            <!-- ROW 3: EXIT -->
+            <com.example.mania4k.ui.widget.OsuDroidRibbonView
+                android:id="@+id/btnMenuExit"
+                android:layout_width="400dp"
+                android:layout_height="64dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingStart="206dp"
+                    android:paddingEnd="28dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Exit"
+                            android:textColor="#FFFFFF"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="See you next time"
+                            android:textColor="#CCFFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="Exit app"
+                        android:src="@drawable/ic_menu_exit" />
+                </RelativeLayout>
+            </com.example.mania4k.ui.widget.OsuDroidRibbonView>
+        </LinearLayout>
+
+        <!-- Unclipped Interactive Large osu! Menu Circle View (elevation=32dp, translationZ=32dp) -->
+        <com.example.mania4k.ui.widget.OsuMenuCircleView
+            android:id="@+id/osuCircleView"
+            android:layout_width="380dp"
+            android:layout_height="380dp"
+            android:layout_centerInParent="true"
+            android:clickable="true"
+            android:elevation="32dp"
+            android:focusable="true"
+            android:translationZ="32dp" />
+    </RelativeLayout>
+
+    <!-- Full-Screen Touch FX Overlay (Blue Archive Tap Bloom, elevation=100dp) -->
+    <com.example.mania4k.ui.widget.TouchFxOverlayView
+        android:id="@+id/touchFxOverlayView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:elevation="100dp"
+        android:focusable="false"
+        android:translationZ="100dp" />
+</FrameLayout>

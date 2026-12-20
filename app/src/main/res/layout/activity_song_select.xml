@@ -1,0 +1,600 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/songSelectDrawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- MAIN SONG SELECT CONTENT SURFACE -->
+    <FrameLayout
+        android:id="@+id/songSelectMainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0B0F1A">
+
+        <!-- Full-Screen Wallpaper Image -->
+        <ImageView
+            android:id="@+id/ivBackdrop"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="1.0"
+            android:scaleType="centerCrop" />
+
+        <!-- Dedicated Dark Navy Scrim Overlay (Matches MainMenu opacity) -->
+        <View
+            android:id="@+id/bgDimOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="1.0"
+            android:background="#99070A12"
+            android:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="12dp">
+
+            <!-- TOP BAR: osu!mania Logo + Sheared Action Pills + Profile Widget -->
+            <LinearLayout
+                android:id="@+id/songSelectTopHeaderBar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- TOP-LEFT: Sheared Back Pill + Combined App Emblem Logo -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingEnd="12dp">
+
+                    <!-- Back Button Pill -->
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnBackToMenu"
+                        android:layout_width="105dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginEnd="6dp"
+                                android:contentDescription="Back to main menu"
+                                android:src="@drawable/ic_back_arrow" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.08"
+                                android:text="BACK"
+                                android:textColor="#FF4D94"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <!-- Options Drawer Pill Button -->
+                    <com.example.mania4k.ui.widget.ShearedPillView
+                        android:id="@+id/btnOpenOptions"
+                        android:layout_width="100dp"
+                        android:layout_height="38dp"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="5dp"
+                                android:contentDescription="Open options"
+                                android:src="@drawable/ic_options_gear" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.06"
+                                android:text="OPTIONS"
+                                android:textColor="#2CE6FF"
+                                android:textSize="11.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.example.mania4k.ui.widget.ShearedPillView>
+
+                    <!-- Combined App Icon Emblem Logo (ic_launcher_background + ic_launcher_foreground) -->
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivTopBarAppLogo"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_launcher"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner8dp" />
+                </LinearLayout>
+
+                <!-- Non-blocking Auto-Importer Progress Pill -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/pillImportStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="8dp"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <ProgressBar
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="8dp"
+                            android:indeterminate="true"
+                            android:indeterminateTint="#2CE6FF" />
+
+                        <TextView
+                            android:id="@+id/tvImportStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Importing..."
+                            android:textColor="#2CE6FF"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- SORT MODE BUTTON (With Custom White Sort Icon) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/btnSortMode"
+                    android:layout_width="125dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="10dp">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="6dp"
+                            android:contentDescription="Sort mode"
+                            android:src="@drawable/ic_sort_white" />
+
+                        <TextView
+                            android:id="@+id/tvSortModeText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SORT: DATE"
+                            android:textColor="#2CE6FF"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1">
+
+                    <EditText
+                        android:id="@+id/etSearchQuery"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:hint="Search song, artist..."
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#7C88A8"
+                        android:textSize="12sp" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Borderless Profile Widget (Next to Search Bar) -->
+                <LinearLayout
+                    android:id="@+id/btnPlayerProfileWidget"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="6dp">
+
+                    <TextView
+                        android:id="@+id/tvTopHeaderUsername"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Player1"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivTopHeaderAvatar"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:scaleType="centerCrop"
+                        android:src="@mipmap/ic_launcher"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner8dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- MAIN SPLIT BODY -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <!-- LEFT HERO PANEL (42% width): Artwork, Stats, SCORE LIST -->
+                <LinearLayout
+                    android:id="@+id/songSelectLeftHeroPanel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.42"
+                    android:orientation="vertical"
+                    android:paddingEnd="16dp">
+
+                    <!-- Top Row: Cover Art + Song Title / Artist / Mapper + 3 Song Info Lines -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Clipped Cover Art Frame (Artwork + Sheen Overlay) -->
+                        <FrameLayout
+                            android:id="@+id/flSelectedCoverFrame"
+                            android:layout_width="122dp"
+                            android:layout_height="122dp"
+                            android:clipChildren="true"
+                            android:clipToPadding="true">
+
+                            <ImageView
+                                android:id="@+id/ivSelectedCover"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="#161D30"
+                                android:scaleType="centerCrop" />
+
+                            <View
+                                android:id="@+id/ivCoverSheen"
+                                android:layout_width="122dp"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_cover_sheen"
+                                android:clickable="false"
+                                android:visibility="gone" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingStart="14dp">
+
+                            <TextView
+                                android:id="@+id/tvSelectedTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Select a 4K Beatmap"
+                                android:textColor="#FFFFFF"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSelectedArtist"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Import an .osz file to start"
+                                android:textColor="#FF4D94"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSelectedMapper"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text=""
+                                android:textColor="#2CE6FF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <!-- 3 Song Info Lines (Length, BPM, Circles, Sliders, Keys, OD, HP) -->
+                            <TextView
+                                android:id="@+id/tvSongInfoLine1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="Length: --:--   BPM: --"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSongInfoLine2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="Circles: --   Sliders: --"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSongInfoLine3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="Keys: 4   OD: --   HP: --"
+                                android:textColor="#E2E8F0"
+                                android:textSize="10.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Bottom Split Row: SCORE LIST Card (Left) + RANDOM (Red Box) & MODS (Green Box) Cards (Right) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <!-- Left Side: SCORE LIST Card (Narrowed Width to Match Diagram) -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="0.48"
+                            android:background="@drawable/bg_song_select_card"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="10dp">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.06"
+                                android:text="SCORE LIST"
+                                android:textColor="#9AA5C4"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rvScoreList"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_marginTop="6dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:id="@+id/tvEmptyScores"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:paddingVertical="16dp"
+                                android:text="No saved scores yet"
+                                android:textColor="#64748B"
+                                android:textSize="11sp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Right Side: Equalizer (Above) + MODS & RANDOM Cards (Below) -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.52"
+                            android:gravity="bottom"
+                            android:orientation="vertical">
+
+                            <!-- REAL-TIME CYAN AUDIO EQUALIZER (Directly Above MODS & RANDOM) -->
+                            <com.example.mania4k.ui.widget.CyanAudioEqualizerView
+                                android:id="@+id/cyanAudioEqualizer"
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginBottom="6dp"
+                                android:clickable="false"
+                                android:focusable="false" />
+
+                            <!-- Bottom Action Row: MODS Card (Left) + RANDOM Card (Right) -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <!-- MODS Card (Left) -->
+                                <LinearLayout
+                                    android:id="@+id/btnMods"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginEnd="6dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_song_select_card"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:paddingHorizontal="4dp"
+                                    android:paddingVertical="10dp">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:contentDescription="Song mods"
+                                        android:src="@drawable/ic_mod_lightning" />
+
+                                    <TextView
+                                        android:id="@+id/tvModsButtonText"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="5dp"
+                                        android:gravity="center"
+                                        android:text="MODS\n(1.00x)"
+                                        android:textColor="#2CE6FF"
+                                        android:textSize="10sp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <!-- RANDOM Card (Right) -->
+                                <LinearLayout
+                                    android:id="@+id/btnRandomSong"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_song_select_card"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:gravity="center"
+                                    android:orientation="vertical"
+                                    android:paddingHorizontal="4dp"
+                                    android:paddingVertical="10dp">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:contentDescription="Random song"
+                                        android:src="@drawable/ic_mod_random" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="5dp"
+                                        android:gravity="center"
+                                        android:maxLines="1"
+                                        android:singleLine="true"
+                                        android:text="RANDOM"
+                                        android:textColor="#E2E8F0"
+                                        android:textSize="10sp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- RIGHT CASCADING SONG LIST (58% width) -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.58"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSongSets"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:paddingBottom="65dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 90-DEGREE CORNER FLUSH PLAY BUTTON (Bottom-Right Corner) -->
+        <FrameLayout
+            android:id="@+id/btnPlaySelected"
+            android:layout_width="132dp"
+            android:layout_height="54dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="0dp"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/bg_corner_play_button"
+            android:clickable="true"
+            android:elevation="12dp"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.10"
+                    android:text="PLAY"
+                    android:textColor="#2CE6FF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Full-Screen Touch FX Overlay (Blue Archive Tap Bloom, elevation=100dp) -->
+        <com.example.mania4k.ui.widget.TouchFxOverlayView
+            android:id="@+id/touchFxOverlayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="false"
+            android:elevation="100dp"
+            android:focusable="false"
+            android:translationZ="100dp" />
+
+        <!-- MOD SELECTOR OVERLAY -->
+        <include layout="@layout/layout_mod_selector_overlay" />
+    </FrameLayout>
+
+    <!-- 65% LEFT SLIDING OPTIONS DRAWER PANEL -->
+    <include layout="@layout/layout_song_select_options_drawer" />
+
+    <!-- RIGHT SLIDING PLAYER DETAILS DRAWER PANEL -->
+    <include layout="@layout/layout_player_details_drawer" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

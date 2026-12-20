@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rowDiffContainer"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:layout_marginStart="24dp"
+    android:layout_marginBottom="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal">
+
+    <!-- Left Card — Star Rating Pill -->
+    <com.example.mania4k.ui.widget.ShearedPillView
+        android:id="@+id/cardDiffStar"
+        android:layout_width="86dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/tvDiffStarLabel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="★ 4.25"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+    </com.example.mania4k.ui.widget.ShearedPillView>
+
+    <!-- Right Card — Difficulty Name Card -->
+    <com.example.mania4k.ui.widget.ShearedPillView
+        android:id="@+id/cardDiffName"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/tvDiffNameLabel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical|start"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="Hard"
+            android:textColor="#FFFFFF"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+    </com.example.mania4k.ui.widget.ShearedPillView>
+</LinearLayout>

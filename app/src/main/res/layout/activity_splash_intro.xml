@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#070A12">
+
+    <!-- Full-Screen Dynamic Dark-Navy Backdrop with Audio Waveform & Particles -->
+    <com.example.mania4k.ui.widget.SplashBackdropView
+        android:id="@+id/splashBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Center Brand Showcase Container -->
+    <LinearLayout
+        android:id="@+id/brandContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <!-- Subtitle (On Top of osu!mania) -->
+        <TextView
+            android:id="@+id/tvIntroSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:letterSpacing="0.22"
+            android:text="Loading..."
+            android:textColor="#CBD5E1"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- osu!mania Sheared Logo Pill -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/pillLogoFrame"
+            android:layout_width="wrap_content"
+            android:layout_height="76dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="36dp">
+
+                <TextView
+                    android:id="@+id/tvLogoOsu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="osu!"
+                    android:textColor="#FF4D94"
+                    android:textSize="44sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLogoMania"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="mania"
+                    android:textColor="#FFFFFF"
+                    android:textSize="44sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <!-- Glowing Cyan-to-Pink Circular Loading Spinner -->
+        <com.example.mania4k.ui.widget.NeonSpinnerView
+            android:id="@+id/neonSpinner"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="28dp" />
+
+        <!-- Dynamic Loading Status Label -->
+        <TextView
+            android:id="@+id/tvLoadingStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:letterSpacing="0.04"
+            android:text="Initializing assets &amp; beatmaps..."
+            android:textColor="#2CE6FF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

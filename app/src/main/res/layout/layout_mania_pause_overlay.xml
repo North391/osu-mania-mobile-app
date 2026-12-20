@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pauseOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#D90B0F1A"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <com.example.mania4k.ui.widget.ShearedPillView
+        android:id="@+id/cardPauseMenu"
+        android:layout_width="380dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="32dp"
+            android:paddingVertical="26dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.08"
+                android:text="PAUSED"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Game is suspended"
+                android:textColor="#8896B3"
+                android:textSize="12sp" />
+
+            <!-- RESUME BUTTON -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:id="@+id/btnResume"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="22dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:letterSpacing="0.06"
+                    android:text="RESUME"
+                    android:textColor="#2CE6FF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- RESTART BUTTON -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:id="@+id/btnRestartSong"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:letterSpacing="0.06"
+                    android:text="RESTART"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </com.example.mania4k.ui.widget.ShearedPillView>
+
+            <!-- SONG SELECT / BACK TO EDITOR BUTTON -->
+            <com.example.mania4k.ui.widget.ShearedPillView
+                android:id="@+id/btnQuitToSelect"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:id="@+id/tvQuitToSelect"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:letterSpacing="0.06"
+                    android:text="SONG SELECT"
+                    android:textColor="#CBD5E1"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </com.example.mania4k.ui.widget.ShearedPillView>
+        </LinearLayout>
+    </com.example.mania4k.ui.widget.ShearedPillView>
+</FrameLayout>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.mania4k.ui.widget.ShearedPillView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardSkinItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Skin Name + Badges Row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSkinName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Skin Name"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Badge: BUILT-IN or 4K -->
+                <TextView
+                    android:id="@+id/tvSkinBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_song_select_card"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="2dp"
+                    android:text="4K"
+                    android:textColor="#2CE6FF"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Author / Subtitle Row -->
+            <TextView
+                android:id="@+id/tvSkinAuthor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="by Author"
+                android:textColor="#FF4D94"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Customize Action Pill (Only for Built-In Default skin item) -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/btnCustomizeBuiltin"
+            android:layout_width="74dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="CUSTOMIZE"
+                android:textColor="#2CE6FF"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <!-- Delete Icon Button (Only for Custom Imported OSK items) -->
+        <ImageView
+            android:id="@+id/btnDeleteSkin"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="8dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Delete skin"
+            android:focusable="true"
+            android:padding="4dp"
+            android:src="@drawable/ic_menu_exit"
+            android:visibility="gone" />
+    </LinearLayout>
+</com.example.mania4k.ui.widget.ShearedPillView>

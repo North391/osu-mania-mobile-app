@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialogDownloaderRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#18121E"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- HEADER BAR: Brand, Search Input & Close Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Logo & Title -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Small Pink osu! Circle Emblem -->
+            <TextView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_close_button_pink"
+                android:gravity="center"
+                android:text="osu!"
+                android:textColor="#FFFFFF"
+                android:textSize="9.5sp"
+                android:textStyle="bold" />
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="osu!direct"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <!-- Glowing Cyan 4K Tag -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_badge_cyan"
+                android:gravity="center"
+                android:paddingHorizontal="6dp"
+                android:text="4K"
+                android:textColor="#070A12"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Search Input Field (Capsule) -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp">
+
+                <ImageView
+                    android:id="@+id/ivSearchIcon"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="Search icon"
+                    android:src="@drawable/ic_search"
+                    app:tint="#C3B9CD" />
+
+                <EditText
+                    android:id="@+id/etDirectSearchQuery"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_toStartOf="@+id/btnDirectSearchClear"
+                    android:layout_toEndOf="@+id/ivSearchIcon"
+                    android:background="@android:color/transparent"
+                    android:hint="Search title, artist, mapper, or tags..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#887B94"
+                    android:textSize="12sp" />
+
+                <ImageView
+                    android:id="@+id/btnDirectSearchClear"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Clear search"
+                    android:focusable="true"
+                    android:padding="2dp"
+                    android:src="@drawable/ic_clear"
+                    android:visibility="gone"
+                    app:tint="#887B94" />
+            </RelativeLayout>
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <!-- Circular Close Button (38dp x 38dp) -->
+        <FrameLayout
+            android:id="@+id/btnDirectClose"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_close_button_pink"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="Close dialog"
+                android:src="@drawable/ic_clear"
+                app:tint="#FFFFFF" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- STATUS FILTER PILLS ROW -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- Left Mode Badge: [ ⌨ mania ] -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginEnd="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="⌨ mania"
+                android:textColor="#2CE6FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <!-- Horizontal Scrollable Row of Colored Status Filter Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Ranked (Blue #42A5F5) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusRanked"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipRanked"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="Ranked"
+                        android:textColor="#42A5F5"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Approved (Green #4CAF50) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusApproved"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipApproved"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="Approved"
+                        android:textColor="#887B94"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Qualified (Cyan #00BCD4) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusQualified"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipQualified"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="Qualified"
+                        android:textColor="#887B94"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Loved (Pink #FF66AA) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusLoved"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipLoved"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="Loved"
+                        android:textColor="#887B94"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- Pending (Amber #FFB300) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusPending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipPending"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="Pending"
+                        android:textColor="#887B94"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+
+                <!-- All (Muted slate #887B94) -->
+                <com.example.mania4k.ui.widget.ShearedPillView
+                    android:id="@+id/chipStatusAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tvChipAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:text="All"
+                        android:textColor="#887B94"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </com.example.mania4k.ui.widget.ShearedPillView>
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="10dp"
+        android:background="#382D42" />
+
+    <!-- 2-COLUMN GRID RECYCLERVIEW & OVERLAYS -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDirectBeatmaps"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp" />
+
+        <!-- Initial Main Loading Spinner -->
+        <ProgressBar
+            android:id="@+id/pbDirectLoading"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerInParent="true"
+            android:indeterminateTint="#2CE6FF"
+            android:visibility="gone" />
+
+        <!-- Bottom Endless-Scroll Loading Spinner -->
+        <ProgressBar
+            android:id="@+id/pbDirectBottomLoading"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="4dp"
+            android:indeterminateTint="#2CE6FF"
+            android:visibility="gone" />
+
+        <!-- Empty / Error Text -->
+        <TextView
+            android:id="@+id/tvDirectStatusMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="No 4K beatmaps found"
+            android:textColor="#887B94"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </RelativeLayout>
+</LinearLayout>

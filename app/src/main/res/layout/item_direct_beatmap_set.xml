@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="110dp"
+    android:layout_margin="5dp"
+    android:background="@drawable/bg_song_select_card"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <!-- LEFT COVER SECTION (110dp x 68dp thumbnail frame) -->
+    <FrameLayout
+        android:layout_width="110dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="10dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivDirectCover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner8dp" />
+
+        <!-- Dark Gradient Scrim -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#33000000" />
+
+        <!-- Status Badge (Top-Left Overlay) -->
+        <TextView
+            android:id="@+id/tvDirectStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="18dp"
+            android:layout_gravity="top|start"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_badge_slate"
+            android:gravity="center"
+            android:paddingHorizontal="6dp"
+            android:text="RANKED"
+            android:textColor="#42A5F5"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+
+        <!-- Audio Preview Button Overlay (▶ / ■) -->
+        <ImageView
+            android:id="@+id/btnDirectAudioPreview"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_close_button_pink"
+            android:clickable="true"
+            android:contentDescription="Audio preview"
+            android:focusable="true"
+            android:padding="6dp"
+            android:src="@drawable/ic_play_arrow"
+            app:tint="#FFFFFF" />
+    </FrameLayout>
+
+    <!-- MIDDLE METADATA SECTION -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvDirectTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Song Title"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <!-- Artist -->
+        <TextView
+            android:id="@+id/tvDirectArtist"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Artist Name"
+            android:textColor="#C3B9CD"
+            android:textSize="11sp" />
+
+        <!-- Mapper Line -->
+        <TextView
+            android:id="@+id/tvDirectMapper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="mapped by Creator"
+            android:textColor="#887B94"
+            android:textSize="10sp" />
+
+        <!-- 4K Difficulty Star Pills Row -->
+        <LinearLayout
+            android:id="@+id/containerDirectStarPills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+
+        <!-- Compact Stats Row: ▶ plays • ♥ faves • ⏱ length • ♩ bpm -->
+        <TextView
+            android:id="@+id/tvDirectStatsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="▶ 12k  •  ♥ 3.5k  •  ⏱ 2:15  •  ♩ 180 BPM"
+            android:textColor="#887B94"
+            android:textSize="9.5sp" />
+    </LinearLayout>
+
+    <!-- RIGHT ACTION AREA -->
+    <FrameLayout
+        android:layout_width="86dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="6dp">
+
+        <!-- Already Installed Badge (Glowing Cyan) -->
+        <TextView
+            android:id="@+id/tvDirectInstalledBadge"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_badge_cyan"
+            android:gravity="center"
+            android:text="Installed ✓"
+            android:textColor="#2CE6FF"
+            android:textSize="10.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Download Button (Solid Pink Pill) -->
+        <com.example.mania4k.ui.widget.ShearedPillView
+            android:id="@+id/btnDirectDownload"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvDirectDownloadText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="↓ Download"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </com.example.mania4k.ui.widget.ShearedPillView>
+
+        <!-- Live Download Progress Container -->
+        <LinearLayout
+            android:id="@+id/containerDirectDownloading"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvDirectDownloadPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#2CE6FF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/pbDirectDownloadProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="5dp"
+                android:layout_marginTop="2dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="#2CE6FF" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

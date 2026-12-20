@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="78dp"
+    android:layout_marginVertical="4.5dp"
+    android:background="@drawable/bg_item_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="10dp">
+
+    <!-- Wider 112dp x 54dp Cover Banner (8dp Corner Radius) -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/ivItemEditCover"
+        android:layout_width="112dp"
+        android:layout_height="54dp"
+        android:layout_marginEnd="12dp"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Corner8dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Line 1: Title [Difficulty] -->
+        <TextView
+            android:id="@+id/tvItemEditTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Song Title [Difficulty]"
+            android:textColor="#FFFFFF"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+
+        <!-- Line 2: Artist • mapped by Creator -->
+        <TextView
+            android:id="@+id/tvItemEditSubText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Artist • mapped by Creator"
+            android:textColor="#94A3B8"
+            android:textSize="10.5sp" />
+
+        <!-- Line 3: Row of Pill Badges (4K, BPM, Length, Notes) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 4K Badge -->
+            <TextView
+                android:id="@+id/tvBadgeKey"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_badge_cyan"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="4K"
+                android:textColor="#2CE6FF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <!-- BPM Badge -->
+            <TextView
+                android:id="@+id/tvBadgeBpm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_badge_slate"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="160 BPM"
+                android:textColor="#E2E8F0"
+                android:textSize="10sp" />
+
+            <!-- Length Badge -->
+            <TextView
+                android:id="@+id/tvBadgeLength"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:background="@drawable/bg_badge_slate"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="03:44"
+                android:textColor="#E2E8F0"
+                android:textSize="10sp" />
+
+            <!-- Note Count Badge -->
+            <TextView
+                android:id="@+id/tvBadgeNotes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_pink"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="524 Notes"
+                android:textColor="#FF4D94"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- + Clone Diff Capsule Button -->
+    <FrameLayout
+        android:id="@+id/btnItemCloneDiff"
+        android:layout_width="98dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_btn_clone_diff"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="+ Clone Diff"
+            android:textColor="#2CE6FF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <!-- EDIT Solid Cyan Primary Capsule Button -->
+    <FrameLayout
+        android:id="@+id/btnItemEditChart"
+        android:layout_width="66dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_btn_edit_primary"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="EDIT"
+            android:textColor="#070A12"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+</LinearLayout>
